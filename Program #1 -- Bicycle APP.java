@@ -15,6 +15,7 @@ public class MyProject {
 		boolean test = false;
 		while (test == false) {
 			try {
+				//Get the variables
 				System.out.println("Please enter the cadence: ");
 				int newCadence = userinput.nextInt();
 				userinput.nextLine();
@@ -28,17 +29,22 @@ public class MyProject {
 				String newType = userinput.nextLine();
 				System.out.println("Please enter the owner: ");
 				String newOwner = userinput.nextLine();
+				
+				//Set the test to true if the user entered everything properly
 				test = true;
 				
+				//Create a new instance of Bicycle with an opening message
+				Bicycle myBike = new Bicycle(newCadence, newSpeed, newGear, newType, newOwner);
+				System.out.println();
+				System.out.println("That's really cool how your bike is a " + myBike.type + ". I sure wish I had one of those!");
+				System.out.println("You know what, " + myBike.owner + "? You should totally get multiple types to find which works the best for you!");
+				System.out.println("Check out the menu below for some suggestions on what to do next!");
+				
+				//Initialize the loop that goes until the user enters 0
 				int choice = 5;
+				//
 				while (choice != 0) {
 					try {
-						Bicycle myBike = new Bicycle(newCadence, newSpeed, newGear, newType, newOwner);
-						
-						System.out.println();
-						System.out.println("That's really cool how your bike is a " + myBike.type + ". I sure wish I had one of those!");
-						System.out.println("You know what, " + myBike.owner + "? You should totally get multiple types to find which works the best for you!");
-						System.out.println("Check out the menu below for some suggestions on what to do next!");
 						System.out.println();
 						System.out.println();
 						System.out.println("------------Menu Options-----------");
@@ -51,7 +57,10 @@ public class MyProject {
 						choice = userinput.nextInt();
 						userinput.nextLine();
 						
+						//Based on the choice, give a specific message
 				    	if (choice == 1) {
+				    		
+				    		//Have the cadence, speed, and gear analyzed for more directed responses
 							System.out.println();
 							
 							if (myBike.cadence >= 60) {
@@ -61,7 +70,7 @@ public class MyProject {
 							}
 							else {
 								System.out.println("Well, first I would suggest cleaning up your wheels a bit to improve the cadence.");
-								System.out.println("Also, remember to really push yourself. If you want to get better, always aim for a high standard");
+								System.out.println("Also, remember to really work hard. If you want to get better, always aim for a high standard.");
 								System.out.println();
 							}
 
@@ -85,14 +94,11 @@ public class MyProject {
 								System.out.println("Your gear is not that high yet, but I'm sure you will improve! Try out new gears and see how they feel!");
 								System.out.println();
 								}
-							
-							System.out.println("That's really cool how your bike is a " + myBike.type + ". I sure wish I had one of those!");
-							System.out.println("You know what, " + myBike.owner + "? You should totally get multiple types to find which works the best for you!");
-							System.out.println();
-							
 						}
+				    	
 						else if (choice == 2) {
 							
+							//Have the cadence, speed, and gear analyzed for more directed responses
 							if (myBike.cadence >= 60) {
 								System.out.println("Wow, that's really good cadence!");
 								System.out.println("If you want to exercise often, you must ensure that you consistently pursue this mark.");
@@ -106,7 +112,7 @@ public class MyProject {
 							
 							if (myBike.speed >= 10) {
 								System.out.println("Amazing! That is a great speed to start at. I would recommend consistently reaching that speed.");
-								System.out.println("However, if you really want to improve, attempt stretches of even higher speeds!");
+								System.out.println("However, if you really want to get better, attempt stretches of even higher speeds!");
 								System.out.println();
 							}
 							else {
@@ -118,7 +124,7 @@ public class MyProject {
 							if (myBike.gear >= 4) {
 								System.out.println("Fantastic! With a gear that high, you should definitely get stronger!");
 								System.out.println("If that is not the highest, try (if you can) to be able to reach the highest by next week!");
-								System.out.println("Once you can do it, I would periodically use that setting to improve your endurance");
+								System.out.println("Once you can do it, I would periodically use that setting to improve your endurance.");
 								System.out.println();
 							}
 							else {
@@ -128,10 +134,11 @@ public class MyProject {
 								}
 							
 						}
+				    	//If they want the info displayed, call the getInfo method
 						else if (choice == 3) {
 							System.out.println(myBike.getInfo());
 						}
-						
+					//Catch any exceptions
 					} catch (Exception e) {
 						System.out.println("Something you entered was not valid. Make sure you enter valid information!");
 						userinput.nextLine();
