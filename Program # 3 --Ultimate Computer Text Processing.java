@@ -19,22 +19,22 @@ public class MyProject {
 		Art artMethod = new Art();
 		artMethod.CreateTextArtApp();
 		}
+	static void encouragementApp() {
+		Encouragement encouragementMethod = new Encouragement();
+		encouragementMethod.CreateEncouragementApp();
+		}
+	static void oppishApp() {
+		Oppish oppishMethod = new Oppish();
+		oppishMethod.CreateOppishApp();
+		}
 	static void calculatorApp() {
-		Calculator calculatorMethod = new Calculator();
-		calculatorMethod.CreateCalculatorApp();
+		//This method will contain the code for the encouragement APP
 		}
 	static void binaryCalculatorApp() {
-		Binary binaryMethod = new Binary();
-		binaryMethod.CreateBinaryCalculatorApp();
-		}
-	static void encouragementApp() {
 		//This method will contain the code for the encouragement APP
 		}
 	static void diceApp() {
 		//This method will contain the code for the dice APP
-		}
-	static void oppishApp() {
-		//This method will contain the code for the Oppish APP
 		}
 	static void fibonacciApp() {
 		//This method will contain the code for the Fibonacci APP
@@ -49,11 +49,11 @@ public class MyProject {
 		//Display the options
 		System.out.println("1. Display APP");
 		System.out.println("2. Text Art APP");
-		System.out.println("3. Calculator APP");
-		System.out.println("4. Binary Calculator APP");
-		System.out.println("5. Encouragement APP");
-		System.out.println("6. Dice APP");
-		System.out.println("7. Oppish APP");
+		System.out.println("3. Encouragement APP");
+		System.out.println("4. Oppish APP");
+		System.out.println("5. Calculator APP");
+		System.out.println("6. Binary Calculator APP");
+		System.out.println("7. Dice APP");
 		System.out.println("8. Fibonacci APP");
 		System.out.println("9. Double Factorial APP");
 		
@@ -77,19 +77,19 @@ public class MyProject {
 					textArtApp();
 				}
 				else if (choice == 3) {
-					calculatorApp();
-				}
-				else if (choice == 4) {
-					binaryCalculatorApp();
-				}
-				else if (choice == 5) {
 					encouragementApp();
 				}
+				else if (choice == 4) {
+					oppishApp();
+				}
+				else if (choice == 5) {
+					calculatorApp();
+				}
 				else if (choice == 6) {
-					diceApp();
+					binaryCalculatorApp();
 				}
 				else if (choice == 7) {
-					oppishApp();
+					diceApp();
 				}
 				else if (choice == 8) {
 					fibonacciApp();
